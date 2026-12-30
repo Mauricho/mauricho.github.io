@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauricho | Electronics &amp; Computing</title>
+    <meta name="description" content="Portfolio técnico de Mauricho. Proyectos de electrónica, computación y desarrollo tecnológico.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mauricho">
+    <meta property="og:title" content="Mauricho | Electronics &amp; Computing">
+    <meta property="og:description" content="Technical portfolio. Electronics, computing and engineering projects.">
+    <meta property="og:url" content="https://mauricho.ar/">
+    <meta property="og:image" content="https://mauricho.ar/img/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Mauricho — Electronics &amp; Computing">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+
+    <!-- Google Fonts: Orbitron (títulos técnicos), Inter (cuerpo), JetBrains Mono (detalles tipo código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (iconos) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Encabezado para EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+    <!-- ============================================
+         BARRA DE NAVEGACIÓN
+         ============================================ -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="#home" class="nav-logo">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Mauricho<span class="logo-dot">.</span>ar</span>
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
+                    <li><a href="#portafolio" class="nav-link" data-i18n="nav.portfolio">Portafolio</a></li>
+                    <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
+                </ul>
+
+                <!-- Selector de Idioma -->
+                <div class="lang-selector" id="langSelector" role="group" aria-label="Selector de idioma">
+                    <button class="lang-btn active" data-lang="es" title="Español" aria-label="Cambiar a Español">
+                        <span class="flag-pair"><span class="flag">🇦🇷</span><span class="flag">🇪🇸</span></span>
+                        <span class="lang-code">ES</span>
+                    </button>
+                    <button class="lang-btn" data-lang="it" title="Italiano" aria-label="Cambia in Italiano">
+                        <span class="flag-pair"><span class="flag">🇮🇹</span></span>
+                        <span class="lang-code">IT</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en" title="English" aria-label="Switch to English">
+                        <span class="flag-pair"><span class="flag">🇬🇧</span><span class="flag">🇺🇸</span></span>
+                        <span class="lang-code">EN</span>
+                    </button>
+                </div>
+
+                <div class="hamburger" id="hamburger" aria-label="Abrir menú" role="button" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============================================
+             SECCIÓN DE INICIO (HERO)
+             ============================================ -->
+        <section id="home" class="hero">
+            <canvas id="circuitCanvas" class="circuit-canvas" aria-hidden="true"></canvas>
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="hero-content">
+                <p class="hero-kicker" data-i18n="hero.kicker">
+                    Electrónica · Computación · Ingeniería
+                </p>
+
+                <h1 class="hero-name">Mauricho</h1>
+
+                <div class="hero-cta">
+                    <a href="#portafolio" class="btn-primary" data-i18n="hero.cta.projects">
+                        <i class="fa-solid fa-diagram-project"></i> Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="btn-secondary" data-i18n="hero.cta.contact">
+                        <i class="fa-solid fa-paper-plane"></i> Contactarme
+                    </a>
+                </div>
+            </div>
+
+            <div class="scroll-indicator" aria-hidden="true">
+                <span data-i18n="hero.scroll">Desplázate</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ============================================
+             SECCIÓN DE PORTAFOLIO / PROYECTOS
+             ============================================ -->
+        <section id="portafolio" class="portfolio-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-bracket">01.</span>
+                    <span data-i18n="portfolio.title">Portafolio de Proyectos</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="portfolio.subtitle">
+                    Proyectos académicos y personales de ingeniería
+                </p>
+
+                <div class="timeline">
+
+                    <!-- PROJECT 2: Potencia ultrasónica -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project2.date">
+                                        Diciembre 2024
+                                    </span>
+                                    <i class="fa-solid fa-bolt project-icon"></i>
+                                    <h3 data-i18n="project2.title">
+                                        Etapa de potencia para ultrasonido
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project2.tag">
+                                        Electrónica de potencia
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project2.date">
+                                        Diciembre 2024
+                                    </span>
+                                    <h3 data-i18n="project2.title">
+                                        Etapa de potencia para ultrasonido
+                                    </h3>
+                                    <p data-i18n="project2.desc">
+                                        Diseño, construcción y ensayo de una etapa de
+                                        potencia para la excitación de un transductor
+                                        piezoeléctrico ultrasónico. Proyecto realizado
+                                        en colaboración con el Laboratorio de Hidráulica
+                                        de la UNC.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project2.stack"></div>
+                                    <span class="project-private" data-i18n="project.private">
+                                        Documentación bajo solicitud
+                                    </span>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROJECT 9: Electrónica Analógica II -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project9.date">
+                                        Julio 2025
+                                    </span>
+                                    <i class="fa-solid fa-wave-square project-icon"></i>
+                                    <h3 data-i18n="project9.title">
+                                        Amplificador operacional discreto
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project9.tag">
+                                        Electrónica analógica
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project9.date">
+                                        Julio 2025
+                                    </span>
+                                    <h3 data-i18n="project9.title">
+                                        Amplificador operacional discreto
+                                    </h3>
+                                    <p data-i18n="project9.desc">
+                                        Diseño, simulación y construcción en equipo de un
+                                        amplificador operacional basado en transistores
+                                        bipolares. Caracterización de ganancia, respuesta
+                                        en frecuencia, impedancias y slew rate.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project9.stack"></div>
+                                    <span class="project-private" data-i18n="project.private">
+                                        Documentación bajo solicitud
+                                    </span>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROJECT 8: Comunicaciones Digitales -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-rss" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project8.date">
+                                        Agosto 2024
+                                    </span>
+                                    <i class="fa-solid fa-rss project-icon"></i>
+                                    <h3 data-i18n="project8.title">
+                                        Simulación y análisis de modulación LoRa
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project8.tag">
+                                        Comunicaciones digitales
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project8.date">
+                                        Agosto 2024
+                                    </span>
+                                    <h3 data-i18n="project8.title">
+                                        Modulación LoRa — Reproducción de un artículo científico
+                                    </h3>
+                                    <p data-i18n="project8.desc">
+                                        Reproducción del artículo de Lorenzo Vangelista
+                                        <em>Frequency Shift Chirp Modulation: The LoRa Modulation</em>.
+                                        Análisis matemático e implementación en Python de la cadena
+                                        completa de comunicación, incluyendo modulación, modelado
+                                        del canal, demodulación y evaluación de BER/SER. Resultados
+                                        contrastados con la publicación original mediante
+                                        sucesivas revisiones académicas.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project8.stack"></div>
+                                    <span class="project-private" data-i18n="project.private">
+                                        Documentación bajo solicitud
+                                    </span>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROJECT 11: Compatibilidad electromagnética -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project11.date">
+                                        2025 – 2026
+                                    </span>
+                                    <i class="fa-solid fa-satellite-dish project-icon"></i>
+                                    <h3 data-i18n="project11.title">
+                                        Caracterización electromagnética (EMC)
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project11.tag">
+                                        Metrología y compatibilidad electromagnética
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project11.date">
+                                        2025 – 2026
+                                    </span>
+                                    <h3 data-i18n="project11.title">
+                                        Caracterización electromagnética (EMC)
+                                    </h3>
+                                    <p data-i18n="project11.desc">
+                                        Participación en ensayos académicos de emisiones
+                                        conducidas y radiadas en UNISA. Análisis de
+                                        resultados experimentales, incertidumbre de medida,
+                                        límites normativos y elaboración de un informe técnico.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project11.stack"></div>
+                                    <span class="project-private" data-i18n="project.private">
+                                        Documentación bajo solicitud
+                                    </span>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROJECT 10: Electrónica Digital III -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project10.date">
+                                        Electrónica Digital III
+                                    </span>
+                                    <i class="fa-solid fa-microchip project-icon"></i>
+                                    <h3 data-i18n="project10.title">
+                                        Sistemas embebidos STM32
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project10.tag">
+                                        Firmware y sistemas de tiempo real
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project10.date">
+                                        Electrónica Digital III
+                                    </span>
+                                    <h3 data-i18n="project10.title">
+                                        Sistemas embebidos STM32
+                                    </h3>
+                                    <p data-i18n="project10.desc">
+                                        Desarrollo colaborativo de un sistema embebido
+                                        basado en STM32, con implementaciones con y sin
+                                        FreeRTOS. Integración de periféricos, documentación
+                                        técnica y control de versiones mediante GitHub.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project10.stack"></div>
+
+                                    <a class="project-link"
+                                       href="https://github.com/Mauricho/Lenox-Legends"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        <span data-i18n="project.repository">
+                                            Ver repositorio
+                                        </span>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROJECT 5: Control de temperatura -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fa-solid fa-temperature-half" aria-hidden="true"></i>
+                        </div>
+
+                        <article class="project-card" tabindex="0">
+                            <div class="project-card-inner">
+
+                                <div class="project-card-front">
+                                    <span class="project-date" data-i18n="project5.date">
+                                        Junio 2023
+                                    </span>
+                                    <i class="fa-solid fa-temperature-half project-icon"></i>
+                                    <h3 data-i18n="project5.title">
+                                        Control de temperatura mediante PIC
+                                    </h3>
+                                    <p class="project-tag" data-i18n="project5.tag">
+                                        Electrónica digital
+                                    </p>
+                                    <span class="hover-hint" data-i18n="hint.hover">
+                                        Pasa el mouse para más info
+                                    </span>
+                                </div>
+
+                                <div class="project-card-back">
+                                    <span class="project-date-back" data-i18n="project5.date">
+                                        Junio 2023
+                                    </span>
+                                    <h3 data-i18n="project5.title">
+                                        Control de temperatura mediante PIC
+                                    </h3>
+                                    <p data-i18n="project5.desc">
+                                        Desarrollo de un sistema de regulación de temperatura
+                                        mediante PIC16F887, termocupla y pantalla LCD.
+                                        Control de potencia mediante TRIAC sincronizado con
+                                        el cruce por cero de la red eléctrica. Firmware
+                                        desarrollado en ensamblador.
+                                    </p>
+                                    <div class="project-stack"
+                                         data-i18n-stack="project5.stack"></div>
+                                    <span class="project-private" data-i18n="project.private">
+                                        Documentación bajo solicitud
+                                    </span>
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
+
+                </div> <!-- timeline -->
+
+                <!-- PROYECTOS COMPLEMENTARIOS -->
+
+                <div class="project-groups">
+
+                    <!-- Otros trabajos académicos -->
+                    <details class="project-group">
+
+                        <summary>
+                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                            <span data-i18n="portfolio.academic">
+                                Otros trabajos académicos
+                            </span>
+                        </summary>
+
+                        <ul class="project-list">
+
+                            <li data-i18n="academic.optimal">
+                                Control Óptimo Avanzado
+                            </li>
+
+                            <li data-i18n="academic.daci">
+                                Diseño Analógico de Circuitos Integrados (DACI)
+                            </li>
+
+                            <li data-i18n="academic.computing">
+                                Sistemas de Computación
+                            </li>
+
+                            <li data-i18n="academic.electrical">
+                                Instalaciones Eléctricas
+                            </li>
+
+                            <li data-i18n="academic.control">
+                                Sistemas de Control II
+                            </li>
+
+                            <li>
+                                <span data-i18n="academic.software">
+                                    Batalla Naval — Ingeniería de Software
+                                </span>
+
+                                <a class="project-link"
+                                   href="https://github.com/Mauricho/Batalla-Naval"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span data-i18n="project.repository">
+                                        Ver repositorio
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li data-i18n="project3.title">
+                                Sistema experimental de control de posición
+                            </li>
+
+                        </ul>
+                    </details>
+
+                    <!-- Proyectos personales -->
+                    <details class="project-group">
+
+                        <summary>
+                            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                            <span data-i18n="portfolio.personal">
+                                Proyectos personales
+                            </span>
+                        </summary>
+
+                        <ul class="project-list">
+
+                            <li data-i18n="project1.title">
+                                Servidor Ubuntu (Home Lab)
+                            </li>
+
+                            <li>
+                                <span data-i18n="project4.title">
+                                    Prototipo experimental de cuadricóptero
+                                </span>
+                                <p class="project-summary" data-i18n="project4.summary">
+                                    Modelado dinámico, sensores inerciales y control.
+                                    Despegue experimental conseguido; vuelo estabilizado
+                                    pendiente de desarrollo.
+                                </p>
+                            </li>
+
+                            <!--
+                            <li data-i18n="project6.title">
+                                Osciloscopio digital con Raspberry Pi Pico
+                            </li>
+                            -->
+
+                            <li data-i18n="project7.title">
+                                Fuente de laboratorio regulable
+                            </li>
+
+                        </ul>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         SECCIÓN DE CONTACTO / PIE DE PÁGINA
+         ============================================ -->
+    <footer id="contacto" class="footer-section">
+        <div class="footer-glow" aria-hidden="true"></div>
+        <div class="container footer-container">
+
+            <div class="footer-grid">
+                <!-- Info + Redes -->
+                <div class="footer-info">
+                    <h2 class="section-title">
+                        <span class="title-bracket">02.</span>
+                        <span data-i18n="contact.title">Conectemos</span>
+                    </h2>
+                    <p class="footer-text" data-i18n="contact.text">
+                        ¿Tienes un proyecto en mente o quieres saber más sobre mi trabajo? Escríbeme o encuéntrame en mis redes.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#" id="wsp-link" target="_blank" rel="noopener" class="social-link whatsapp" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/mauri153m" target="_blank" rel="noopener" class="social-link telegram" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="https://youtube.com/@maurichotutoriales" target="_blank" rel="noopener" class="social-link youtube" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                        <a href="https://github.com/Mauricho" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a id="portfolio-download" class="social-link portfolio" href="pdf/Portfolio_ES.pdf" download>
+                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                            <span data-i18n="contact.download">Descargar portfolio</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto -->
+                <div class="footer-form">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="contactName" data-i18n="form.name.label">Nombre</label>
+                            <input type="text" id="contactName" name="name" data-i18n-placeholder="form.name.placeholder" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail" data-i18n="form.email.label">Correo</label>
+                            <input type="email" id="contactEmail" name="email" data-i18n-placeholder="form.email.placeholder" placeholder="tu@correo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage" data-i18n="form.message.label">Mensaje</label>
+                            <textarea id="contactMessage" name="message" rows="5" data-i18n-placeholder="form.message.placeholder" placeholder="Escribe tu mensaje..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="form.submit">Enviar Mensaje</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; <span id="currentYear">2026</span> Mauricho. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+                <p class="footer-made" data-i18n="footer.made">Diseñado &amp; desarrollado con <i class="fa-solid fa-heart"></i> y mucho <i class="fa-solid fa-mug-hot"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
